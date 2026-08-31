@@ -1,0 +1,70 @@
+graph TD
+    %% Style Definitions
+    classDef process fill:#f9f,stroke:#333,stroke-width:2px;
+    classDef artifact fill:#bbf,stroke:#333,stroke-width:1px;
+    classDef agent fill:#dfd,stroke:#333,stroke-width:2px;
+    classDef decision fill:#fff4dd,stroke:#d4a017,stroke-width:2px;
+
+    %% Phase 1: Constitution
+    subgraph Phase_1 [Phase 1: Project Constitution]
+        A[Start Project] --> B["Command: /constitution"];
+        B --> C{{"Agent: spec-writer"}};
+        C --> D["Create specs/mission.md (Purpose)"];
+        C --> E["Create specs/tech-stack.md (Technologies)"];
+        C --> F["Create specs/roadmap.md (Phases)"];
+    end
+
+    %% Phase 2: Feature Definition
+    subgraph Phase_2 [Phase 2: Feature Definition]
+        G[New Idea / Requirement] --> H["Command: /feature"];
+        H --> I{{"Agent: spec-writer"}};
+        I --> J["Create specs/DATE-feature/requirements.md"];
+        I --> K["Create specs/DATE-feature/plan.md (Technical Steps)"];
+        I --> L["Create specs/DATE-feature/validation.md (Acceptance Criteria)"];
+        K --> K1{"Plan Approved by User?"};
+        K1 -- No --> I;
+    end
+
+    %% Phase 3: Implementation
+    subgraph Phase_3 [Phase 3: Implementation]
+        K1 -- Yes --> M["Command: /implement"];
+        M --> N{{"Agent: build"}};
+        N --> O["Create Branch: feat/feature-name"];
+        O --> P["Write Code per plan.md"];
+        P --> Q["Autofix (Linter / Syntax Errors)"];
+    end
+
+    %% Phase 4: Verification & Security
+    subgraph Phase_4 [Phase 4: Testing & Security]
+        Q --> R["Command: /test"];
+        R --> S{{"Agent: test-writer"}};
+        S --> T["Generate and Run Unit / Integration Tests"];
+        T --> U{{"Test Results"}};
+        
+        U -- Failed --> P;
+        
+        U -- Passed --> V["Command: /security-review"];
+        V --> W{{"Agent: security-reviewer"}};
+        W --> X["Audit Vulnerabilities and Secrets"];
+        X --> Y{{"Security Report"}};
+        
+        Y -- Critical Findings --> P;
+    end
+
+    %% Phase 5: Delivery & Merge
+    subgraph Phase_5 [Phase 5: Delivery & Merge]
+        Y -- Clean --> Z["Verify validation.md"];
+        Z --> AA["Command: /merge"];
+        AA --> BB["Merge to main & Delete Branch"];
+        BB --> CC[Feature Completed];
+    end
+
+    %% Global Connections
+    F -- "Feeds into" --> G;
+    CC -- "Next step in Roadmap" --> G;
+
+    %% Class Assignments
+    class C,I,N,S,W agent;
+    class D,E,F,J,K,L,U,Y artifact;
+    class K1,U,Y decision;
+    class B,H,M,R,V,AA process;
