@@ -89,6 +89,12 @@ The `security-reviewer` subagent (read-only) checks diffs against the `security-
 ### Step 6 — Merge
 Verify `validation.md` checklist: tests passing, security clear, `plan.md` complete → merge to `main`.
 
+IMPORTANT: If you need to clear the context window (recommended for usage over 15%), close the session, and when opening a new one, enter the following prompt:
+
+'''
+Read the constitution in @docs/specs to remember our architecture rules. Then, open the file @specs/2026-08-31-perfiles-y-gestion/plan.md. Review which tasks are already marked as completed, identify the next group of pending tasks, and execute them following your System Prompt instructions precisely. Use your AskUserQuestion tool if you have any doubts before writing code.
+'''
+
 ## 3. What NOT to Automate with AI
 
 - Regulatory compliance decisions (data privacy laws) — AI can suggest, but human/legal validation is mandatory.
