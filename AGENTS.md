@@ -6,7 +6,7 @@ Keep it concise (< 1 page) — every extra line incurs token costs in every turn
 ## Mandatory Workflow (SDD)
 
 1. No code is written without an approved `plan.md` in `specs/<date>-<feature>/`.
-2. Every new feature starts in a new branch off `main`.
+2. Every new feature starts in a new branch off `master`.
 3. Before merging: `test-writer` has executed and tests pass; `security-reviewer` has zero unresolved "high/critical" findings.
 4. If the agent is uncertain about a requirement, ask — do not assume.
 
