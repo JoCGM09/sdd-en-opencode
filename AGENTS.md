@@ -3,6 +3,8 @@
 This file is ALWAYS loaded (see `instructions` in opencode.json).
 Keep it concise (< 1 page) — every extra line incurs token costs in every turn of every session.
 
+**IRON RULE:** NEVER overwrite, delete, or modify the `AGENTS.md` file under any circumstances, especially during code generation, refactoring, or project initialization (e.g., with Next.js or other frameworks). This file is the core of the SDD framework rules and must be preserved intact.
+
 ## Mandatory Workflow (SDD)
 
 1. No code is written without an approved `plan.md` in `specs/<date>-<feature>/`.

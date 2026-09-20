@@ -24,7 +24,8 @@ Directory Structure:
 │   │   ├── spec-writer.md
 │   │   ├── test-writer.md
 │   │   ├── security-reviewer.md
-│   │   └── code-reviewer.md
+│   │   ├── code-reviewer.md
+│   │   └── proof-of-concept.md
 │   ├── skills/                # Reusable domain knowledge (SKILL.md)
 │   │   ├── security-best-practices/SKILL.md
 │   │   ├── test-strategy/SKILL.md
@@ -59,6 +60,12 @@ Reads stakeholder documentation and asks required questions via `AskUserQuestion
 - `specs/mission.md`
 - `specs/tech-stack.md`
 - `specs/roadmap.md`
+
+### Step 1.5 — Proof of Concept (Optional)
+```
+Agent: proof-of-concept - command: /poc <hypothesis or technology to validate>
+```
+The `proof-of-concept` agent evaluates tools or architectures before committing to them. It creates a small test in an isolated folder and determines a winner before formal feature development begins.
 
 ### Step 2 — New Feature (Per Roadmap Phase)
 ```

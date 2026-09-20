@@ -21,7 +21,12 @@ graph TD
         I --> J["Create specs/DATE-feature/requirements.md"];
         I --> K["Create specs/DATE-feature/plan.md (Technical Steps)"];
         I --> L["Create specs/DATE-feature/validation.md (Acceptance Criteria)"];
-        K --> K1{"Plan Approved by User?"};
+        K --> POC1{"Requires Tech Validation?"};
+        POC1 -- Yes --> POC2["Command: /poc"];
+        POC2 --> POC3{{"Agent: proof-of-concept"}};
+        POC3 --> POC4["Validate and decide tech"];
+        POC4 --> K1;
+        POC1 -- No --> K1{"Plan Approved by User?"};
         K1 -- No --> I;
     end
 

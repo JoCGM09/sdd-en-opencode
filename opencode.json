@@ -42,7 +42,7 @@
       "mode": "subagent",
       "description": "Drafts project constitution and feature specs; NEVER implements code.",
       "model": "google/gemini-3-1-pro-preview",
-      "tools": { "write": true, "edit": true, "bash": false, "webfetch": false }
+      "tools": { "write": true, "edit": true, "bash": false, "webfetch": false, "question": true }
     },
 
     "test-writer": {
@@ -68,6 +68,17 @@
       "description": "Read-only code quality reviewer, no file editing.",
       "model": "google/gemini-3-flash-preview",
       "tools": { "write": false, "edit": false, "bash": false, "webfetch": false }
+    },
+
+    "proof-of-concept": {
+      "mode": "subagent",
+      "description": "Builds proof of concepts (POC) to validate hypotheses, compare technologies or iterate quickly.",
+      "model": "google/gemini-3.1-pro-preview",
+      "tools": { "write": true, "edit": true, "bash": true, "webfetch": true },
+      "permission": {
+        "edit": "allow",
+        "bash": { "*": "ask", "npm *": "allow" }
+      }
     }
   }
 }
